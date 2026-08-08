@@ -3,6 +3,7 @@
 import createPlotlyComponent from "react-plotly.js/factory";
 import Plotly from "plotly.js-dist-min";
 import type { Data, Layout } from "plotly.js";
+import { CHART } from "@/lib/display";
 import type { ScatterData } from "@/lib/webTypes";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -27,7 +28,7 @@ export default function VectorScatterInner({ data }: { data: ScatterData }) {
       x: lineX,
       y: lineY,
       mode: "lines",
-      line: { dash: "dot", color: "#f59e0b", width: 1.2 },
+      line: { dash: "dot", color: "rgba(124,58,237,0.35)", width: 1.2 },
       showlegend: false,
       hoverinfo: "skip",
       type: "scatter",
@@ -41,7 +42,7 @@ export default function VectorScatterInner({ data }: { data: ScatterData }) {
     mode: "markers",
     type: "scatter",
     name: "Retrieved chunk",
-    marker: { size: 11, color: "#3B82F6", opacity: 0.95, line: { color: "#e2e8f0", width: 1.5 } },
+    marker: { size: 11, color: CHART.primary, opacity: 0.95, line: { color: "#ffffff", width: 1.5 } },
     text: data.points.map((p) => `<b>${p.document_id}</b><br>${p.text}`),
     hovertemplate: "%{text}<extra></extra>",
   });
@@ -54,7 +55,7 @@ export default function VectorScatterInner({ data }: { data: ScatterData }) {
       mode: "markers",
       type: "scatter",
       name: "Query ★",
-      marker: { size: 18, symbol: "star", color: "#f59e0b", line: { color: "#000000", width: 1 } },
+      marker: { size: 18, symbol: "star", color: CHART.primaryDeep, line: { color: "#ffffff", width: 1 } },
       hovertemplate: "Query<extra></extra>",
     });
   }
@@ -63,21 +64,42 @@ export default function VectorScatterInner({ data }: { data: ScatterData }) {
     height: 400,
     showlegend: true,
     paper_bgcolor: "rgba(0,0,0,0)",
-    plot_bgcolor: "rgba(14,17,23,1)",
-    font: { color: "#e6e8eb", size: 11 },
-    xaxis: { showgrid: false, zeroline: false, showticklabels: false, title: { text: "PCA component 1", font: { size: 10, color: "#6b7280" } } },
-    yaxis: { showgrid: false, zeroline: false, showticklabels: false, title: { text: "PCA component 2", font: { size: 10, color: "#6b7280" } } },
+    plot_bgcolor: "#ffffff",
+    font: { color: CHART.text, size: 11 },
+    hoverlabel: { bgcolor: "#ffffff", bordercolor: CHART.border, font: { size: 11, color: CHART.text } },
+    xaxis: {
+      showgrid: false,
+      zeroline: false,
+      showticklabels: false,
+      linecolor: CHART.border,
+      title: { text: "PCA component 1", font: { size: 10, color: CHART.muted } },
+    },
+    yaxis: {
+      showgrid: false,
+      zeroline: false,
+      showticklabels: false,
+      linecolor: CHART.border,
+      title: { text: "PCA component 2", font: { size: 10, color: CHART.muted } },
+    },
     margin: { l: 36, r: 8, t: 12, b: 36 },
-    legend: { bgcolor: "rgba(14,17,23,0.8)", font: { size: 10 }, itemsizing: "constant" },
+    legend: {
+      bgcolor: "rgba(255,255,255,0.85)",
+      bordercolor: CHART.border,
+      borderwidth: 1,
+      font: { size: 10, color: CHART.muted },
+      itemsizing: "constant",
+    },
   };
 
   return (
-    <Plot
-      data={traces}
-      layout={layout}
-      config={{ displayModeBar: false, responsive: true }}
-      style={{ width: "100%", height: "400px" }}
-      useResizeHandler
-    />
+    <div className="overflow-hidden rounded-xl border border-border bg-white">
+      <Plot
+        data={traces}
+        layout={layout}
+        config={{ displayModeBar: false, responsive: true }}
+        style={{ width: "100%", height: "400px" }}
+        useResizeHandler
+      />
+    </div>
   );
 }

@@ -8,22 +8,26 @@ export const RUBRIC_DIMS: ReadonlyArray<readonly [string, string]> = [
   ["hallucination_resistance", "Hallucination"],
 ];
 
-// (method key, display label, icon, accent color).
-export const METHODS: ReadonlyArray<readonly [string, string, string, string]> = [
-  ["vector", "Vector", "🔵", "#3B82F6"],
-  ["graph", "Graph", "🟢", "#22C55E"],
-  ["hybrid", "Hybrid", "🟣", "#A855F7"],
-];
-
 export const MAX_TOTAL = RUBRIC_DIMS.length * 2; // 10
 
+// Shared chart palette (light theme, violet design system).
+export const CHART = {
+  primary: "#7C3AED",
+  primaryDeep: "#2E1065",
+  border: "#E7E0F2",
+  surface: "#FBF9FF",
+  text: "#3B3646",
+  muted: "#79738A",
+} as const;
+
 // Node-type colors for the knowledge subgraph (the 6 ontology node types).
+// Violet-anchored but hue-separated so the six types stay distinguishable.
 export const NODE_COLORS: Record<string, string> = {
-  Character: "#7dd3fc",
-  House: "#fbbf24",
-  Location: "#34d399",
-  Title: "#c084fc",
-  Group: "#f472b6",
-  Event: "#fb923c",
+  Character: "#7C3AED",
+  House: "#B18AF5",
+  Location: "#3B82C4",
+  Title: "#9333EA",
+  Group: "#DB6FB0",
+  Event: "#E08C3E",
 };
-export const DEFAULT_NODE_COLOR = "#9aa3b2";
+export const DEFAULT_NODE_COLOR = "#A8A0BC";
