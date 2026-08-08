@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Network, DataSet } from "vis-network/standalone";
-import { NODE_COLORS, DEFAULT_NODE_COLOR } from "@/lib/display";
+import { NODE_COLORS, DEFAULT_NODE_COLOR, CHART } from "@/lib/display";
 import type { Subgraph } from "@/lib/webTypes";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -25,8 +25,12 @@ export default function KgSubgraphInner({ subgraph }: { subgraph: Subgraph }) {
           title: `${n.label} (${n.type})`,
           shape: "dot",
           size: 13,
-          color: { background: color, border: color, highlight: { background: color, border: "#fbbf24" } },
-          font: { color: "#e6e8eb", size: 11 },
+          color: {
+            background: color,
+            border: color,
+            highlight: { background: color, border: CHART.primaryDeep },
+          },
+          font: { color: CHART.text, size: 11 },
         };
       }),
     );
@@ -52,11 +56,18 @@ export default function KgSubgraphInner({ subgraph }: { subgraph: Subgraph }) {
         },
         edges: {
           arrows: { to: { enabled: true, scaleFactor: 0.55 } },
-          color: { color: "#4a5568", highlight: "#fbbf24" },
-          font: { size: 10, color: "#ffffff", align: "middle", background: "#1e293b", strokeWidth: 3, strokeColor: "#0e1117" },
+          color: { color: "#C9BCE6", highlight: CHART.primary },
+          font: {
+            size: 10,
+            color: CHART.primaryDeep,
+            align: "middle",
+            background: CHART.surface,
+            strokeWidth: 3,
+            strokeColor: "#ffffff",
+          },
           smooth: { enabled: true, type: "continuous", roundness: 0.5 },
         },
-        nodes: { shape: "dot", size: 13, borderWidth: 1, font: { size: 11, color: "#e6e8eb" } },
+        nodes: { shape: "dot", size: 13, borderWidth: 1, font: { size: 11, color: CHART.text } },
         interaction: { hover: true },
       },
     );
@@ -68,5 +79,11 @@ export default function KgSubgraphInner({ subgraph }: { subgraph: Subgraph }) {
     return <p className="text-xs text-muted-foreground">No subgraph for this question.</p>;
   }
 
-  return <div ref={containerRef} style={{ height: "400px", width: "100%", background: "#0e1117", borderRadius: 6 }} />;
+  return (
+    <div
+      ref={containerRef}
+      className="rounded-xl border border-border bg-white"
+      style={{ height: "400px", width: "100%" }}
+    />
+  );
 }
